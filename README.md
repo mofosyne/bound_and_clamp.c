@@ -1,38 +1,54 @@
 # bound_and_clamp.c
 
-![CI/CD Status Badge](https://github.com/mofosyne/bound_and_clamp.c/actions/workflows/ci.yml/badge.svg)
+![CI Status](https://github.com/mofosyne/bound_and_clamp.c/actions/workflows/ci.yml/badge.svg)
 
-various macros and functions for validating and guarding signals in c (Bounds, Clamps, etc...)
+Various macros for validating and guarding signals in C — bounds checking and value clamping with no heap allocation.
 
-## install
+## Install
 
 ```sh
-$ clib install mofosyne/bound_and_clamp.c
+clib install mofosyne/bound_and_clamp.c
 ```
 
-## usage
+## Usage
 
 ### bound.h
 
- * is_above_bound(value, max)
- * is_below_bound(value, min)
- * is_within_bound(value, min, max)
- * is_out_of_bound(value, min, max)
+Checks whether a value is within an **inclusive** range (`>=`, `<=`).
+
+```c
+#include "bound.h"
+
+if (is_out_of_bound(sensor_reading, MIN_VAL, MAX_VAL)) {
+    // handle error
+}
+
+is_above_bound(value, max)          // value > max
+is_below_bound(value, min)          // value < min
+is_within_bound(value, min, max)    // min <= value <= max
+is_out_of_bound(value, min, max)    // value < min || value > max
+```
 
 ### clamp.h
 
-* clamp_upper(value, max)
-* clamp_lower(value, min)
-* clamp_range(value, min, max)
+Constrains a value to a range.
+
+```c
+#include "clamp.h"
+
+int safe = clamp_range(raw_input, 0, 100);
+
+clamp_upper(value, max)             // min(value, max)
+clamp_lower(value, min)             // max(value, min)
+clamp_range(value, min, max)        // min <= result <= max
+```
+
+> **Note:** These are macros — arguments with side effects (e.g. `i++`) may be
+> evaluated more than once. Use plain variables or simple expressions as arguments.
 
 ## Expected Test Output
 
-This is useful to get a sense of how this will work.
-
-So Given:
-
-* min = -2
-* max = 2
+Given `min = -2`, `max = 2`:
 
 ### Clamped Value Macros Outputs
 | i | clamp_upper | clamp_lower | clamp_range |
@@ -64,6 +80,6 @@ So Given:
 |  4 | false | **true** | false | **true** |
 |  5 | false | **true** | false | **true** |
 
-## license
+## License
 
 GNUv3

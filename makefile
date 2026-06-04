@@ -1,10 +1,10 @@
 all: clean test
 
-test: $(OBJS)
-	$(CC) test.c -std=c99 -Wall -Werror -o test
+test:
+	$(CC) test.c -std=c99 -Wall -Wextra -Werror -o test
 	./test
 
 clean:
 	rm -f test
 
-.PHONY: test
+.PHONY: all test clean

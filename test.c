@@ -37,6 +37,11 @@ int main(void) {
     assert(!is_within_bound(10, 0, 4));
     assert(!is_within_bound(-1, 0, 4));
 
+    assert(!is_out_of_bound(5, 0, 5));
+    assert(is_out_of_bound(5, 0, 4));
+    assert(is_out_of_bound(10, 0, 4));
+    assert(is_out_of_bound(-1, 0, 4));
+
     // Generate Report Card
     printf("# ---- REPORT ----");
     const int min = -2;
